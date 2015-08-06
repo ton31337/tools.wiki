@@ -62,3 +62,29 @@ Waiting:        0   42  57.4     15     246
 Total:         66  923 1128.7    317    4555
 ```
 
+As you noticed first test just failed, due to overflowed backlog queue, the second passed without any burst. 
+
+## Debug
+As always I've used my favorite tool [Systemtap](https://sourceware.org/systemtap/). With this code I just probe function `tcp_check_req` at the exit point and check for two values: 
+* if `return NULL`
+* if (inet_rsk(req)->acked == 1)
+```
+%{
+#include <net/tcp.h>
+%}
+
+function listen_overflow:long(req:long)
+%{
+        struct request_sock *req = (struct request_sock *)STAP_ARG_req;
+        if (inet_rsk(req)->acked == 1)
+                THIS->__retvalue = 1;
+%}
+
+probe kernel.function("tcp_check_req").return
+{
+        if (!$return && listen_overflow($req)) {
+                printf("listen overflow\n");
+                exit();
+        }
+}
+```
