@@ -7,10 +7,8 @@ After some analyzing kernel's [source](http://lxr.free-electrons.com/source/net/
 ## More details #2
 I decided to verify how it's really works. I've setup custom web server with [listen](http://linux.die.net/man/2/listen) maximum backlog 5 and ran [ab](https://httpd.apache.org/docs/2.2/programs/ab.html) tool to generate traffic (to overflow backlog). 
 
-### Test #1
+### Test #1 (sysctl -w net.ipv4.tcp_abort_on_overflow=0)
 ```
-sysctl -w net.ipv4.tcp_abort_on_overflow=0
-
 % ab -n 300 -c 100 http://X.X.X.X/
 This is ApacheBench, Version 2.3 <$Revision: 1604373 $>
 Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
@@ -22,3 +20,45 @@ Completed 200 requests
 apr_pollset_poll: The timeout specified has expired (70007)
 Total of 294 requests completed
 ```
+
+### Test #2 (sysctl -w net.ipv4.tcp_abort_on_overflow=1)
+```
+% ab -n 300 -c 100 http://185.68.36.27/
+This is ApacheBench, Version 2.3 <$Revision: 1604373 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 185.68.36.27 (be patient)
+Completed 100 requests
+Completed 200 requests
+Completed 300 requests
+Finished 300 requests
+
+
+Server Software:
+Server Hostname:        185.68.36.27
+Server Port:            80
+
+Document Path:          /
+Document Length:        13 bytes
+
+Concurrency Level:      100
+Time taken for tests:   4.630 seconds
+Complete requests:      300
+Failed requests:        61
+   (Connect: 0, Receive: 0, Length: 61, Exceptions: 0)
+Total transferred:      23183 bytes
+HTML transferred:       3107 bytes
+Requests per second:    64.80 [#/sec] (mean)
+Time per request:       1543.185 [ms] (mean)
+Time per request:       15.432 [ms] (mean, across all concurrent requests)
+Transfer rate:          4.89 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0  823 1100.2    116    4437
+Processing:     4  100 273.5     46    3337
+Waiting:        0   42  57.4     15     246
+Total:         66  923 1128.7    317    4555
+```
+
