@@ -5,3 +5,20 @@ If listening service is too slow to accept new connections, reset them. Default 
 After some analyzing kernel's [source](http://lxr.free-electrons.com/source/net/ipv4/tcp_minisocks.c#L757) I figured out what this [function](http://lxr.free-electrons.com/source/net/ipv4/tcp_minisocks.c#L559) actually do. If it can't create the child socket it just goes to [listen_overflow](http://lxr.free-electrons.com/source/net/ipv4/tcp_minisocks.c#L768). It returns [NULL](http://lxr.free-electrons.com/source/net/ipv4/tcp_minisocks.c#L790) if `tcp_abort_on_overflow` is disabled (default value), else it sets this packet as [ACK](http://lxr.free-electrons.com/source/net/ipv4/tcp_minisocks.c#L770) and returns NULL. 
 
 ## More details #2
+I decided to verify how it's really works. I've setup custom web server with [listen](http://linux.die.net/man/2/listen) maximum backlog 5 and ran [ab](https://httpd.apache.org/docs/2.2/programs/ab.html) tool to generate traffic (to overflow backlog). 
+
+### Test #1
+```
+sysctl -w net.ipv4.tcp_abort_on_overflow=0
+
+% ab -n 300 -c 100 http://X.X.X.X/
+This is ApacheBench, Version 2.3 <$Revision: 1604373 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking X.X.X.X (be patient)
+Completed 100 requests
+Completed 200 requests
+apr_pollset_poll: The timeout specified has expired (70007)
+Total of 294 requests completed
+```
