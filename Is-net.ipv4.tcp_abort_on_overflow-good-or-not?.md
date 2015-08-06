@@ -69,6 +69,8 @@ As always I've used my favorite tool [Systemtap](https://sourceware.org/systemta
 * `if return == NULL`
 * `if (inet_rsk(req)->acked == 1)`
 
+It means, that if these conditions are met, then `tcp_abort_on_overflow` is disabled and you should take some actions: increase backlog size or enable `tcp_abort_on_overflow` (carefully).
+
 ```
 %{
 #include <net/tcp.h>
