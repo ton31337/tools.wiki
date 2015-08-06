@@ -66,8 +66,9 @@ As you noticed first test just failed, due to overflowed backlog queue, the seco
 
 ## Debug
 As always I've used my favorite tool [Systemtap](https://sourceware.org/systemtap/). With this code I just probe function `tcp_check_req` at the exit point and check for two values: 
-* if `return NULL`
-* if (inet_rsk(req)->acked == 1)
+* `if return NULL`
+* `if (inet_rsk(req)->acked == 1)`
+
 ```
 %{
 #include <net/tcp.h>
