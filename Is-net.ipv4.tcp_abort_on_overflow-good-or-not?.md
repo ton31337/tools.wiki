@@ -23,12 +23,12 @@ Total of 294 requests completed
 
 ### Test #2 (sysctl -w net.ipv4.tcp_abort_on_overflow=1)
 ```
-% ab -n 300 -c 100 http://185.68.36.27/
+% ab -n 300 -c 100 http://X.X.X.X/
 This is ApacheBench, Version 2.3 <$Revision: 1604373 $>
 Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
 Licensed to The Apache Software Foundation, http://www.apache.org/
 
-Benchmarking 185.68.36.27 (be patient)
+Benchmarking X.X.X.X (be patient)
 Completed 100 requests
 Completed 200 requests
 Completed 300 requests
@@ -36,7 +36,7 @@ Finished 300 requests
 
 
 Server Software:
-Server Hostname:        185.68.36.27
+Server Hostname:        X.X.X.X
 Server Port:            80
 
 Document Path:          /
