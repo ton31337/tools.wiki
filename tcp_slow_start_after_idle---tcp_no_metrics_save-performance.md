@@ -15,7 +15,7 @@ count: 16531, min: 5, max: 383, avg: 31
 
 ### Test #2 (net.ipv4.tcp_slow_start_after_idle=1 / net.ipv4.tcp_no_metrics_save=0)
 ```
-count: 15526, min: 5, max: 383, avg: 11
+count: 15250, min: 5, max: 383, avg: 10
 ```
 
 ### Test #3 (net.ipv4.tcp_slow_start_after_idle=0 / net.ipv4.tcp_no_metrics_save=1)
