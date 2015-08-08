@@ -9,9 +9,21 @@ By default, TCP saves various connection metrics in the route cache when the con
 
 ## Tests
 ### Test #1 (net.ipv4.tcp_slow_start_after_idle=0 / net.ipv4.tcp_no_metrics_save=0)
+```
+
+```
+
 ### Test #2 (net.ipv4.tcp_slow_start_after_idle=1 / net.ipv4.tcp_no_metrics_save=0)
+```
+```
+
 ### Test #3 (net.ipv4.tcp_slow_start_after_idle=0 / net.ipv4.tcp_no_metrics_save=1)
+```
+```
+
 ### Test #4 (net.ipv4.tcp_slow_start_after_idle=1 / net.ipv4.tcp_no_metrics_save=1)
+```
+```
 
 ## Debug
 ```
