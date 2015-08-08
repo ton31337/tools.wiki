@@ -44,6 +44,8 @@ count: 15862, min: 5, max: 383, avg: 10
 %}
 
 global cwnd;
+global counter;
+global graph = 0;
 
 function get_cwnd:long(sk:long)
 %{
@@ -56,9 +58,12 @@ probe kernel.function("tcp_ack").return
 {
         cwnd <<< get_cwnd($sk);
         printf("%d\n", get_cwnd($sk));
+        if (graph)
+                if (counter++ > 500)
+                        exit();
 }
 
-probe timer.s(60)
+probe timer.s(30)
 {
         printf("count: %d, min: %d, max: %d, avg: %d\n",
                 @count(cwnd), @min(cwnd), @max(cwnd), @avg(cwnd));
