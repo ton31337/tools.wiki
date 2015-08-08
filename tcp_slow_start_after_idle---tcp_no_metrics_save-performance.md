@@ -10,7 +10,7 @@ By default, TCP saves various connection metrics in the route cache when the con
 ## Tests
 ### Test #1 (net.ipv4.tcp_slow_start_after_idle=0 / net.ipv4.tcp_no_metrics_save=0)
 ```
-
+count: 16531, min: 5, max: 383, avg: 31
 ```
 
 ### Test #2 (net.ipv4.tcp_slow_start_after_idle=1 / net.ipv4.tcp_no_metrics_save=0)
