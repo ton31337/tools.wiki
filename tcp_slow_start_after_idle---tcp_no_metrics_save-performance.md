@@ -1,3 +1,10 @@
+## What are these sysctl parameters?
+* tcp_slow_start_after_idle
+If set, provide RFC2861 behavior and time out the congestion window after an idle period.  An idle period is defined at the current RTO.  If unset, the congestion window will not be timed out after an idle period. 	Default: 1
+
+* tcp_no_metrics_save
+By default, TCP saves various connection metrics in the route cache when the connection closes, so that connections established in the near future can use these to set initial conditions.  Usually, this increases overall performance, but may sometimes cause performance degradation.  If set, TCP will not cache metrics on closing connections.
+
 ## Tests
 ### Test #1 (net.ipv4.tcp_slow_start_after_idle=0 / net.ipv4.tcp_no_metrics_save=0)
 ### Test #2 (net.ipv4.tcp_slow_start_after_idle=1 / net.ipv4.tcp_no_metrics_save=0)
