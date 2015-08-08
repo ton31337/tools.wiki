@@ -28,6 +28,10 @@ count: 15327, min: 5, max: 383, avg: 24
 count: 15862, min: 5, max: 383, avg: 10
 ```
 
+## Results
+![](http://donatas.net/slow_start_no_metrics.png)
+Looks like the first case has the best performance, while the second has the worst performance. Even if you have tcp_slow_start_after_idle disabled, enabling tcp_no_metrics_save will win some performance. 
+
 ## Debug
 ```
 /*
