@@ -12,6 +12,24 @@ To prove this I dig into kernel source:
 
 A little bit visualizations:
 ```
+net.ipv4.tcp_timestamp=0
+TCP Header length
+value |-------------------------------------------------- count
+   20 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@         256
+   22 |                                                     0
+   24 |                                                     0
+
+net.ipv4.tcp_timestamp=1
+TCP Header length
+value |-------------------------------------------------- count
+   28 |                                                     0
+   30 |                                                     0
+   32 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@         256
+   34 |                                                     0
+```
+
+Code to extract `tcp_header_len`:
+```
 %{
 #include <linux/tcp.h>
 %}
@@ -35,20 +53,4 @@ probe timer.s(1)
         println("TCP Header length");
         print(@hist_linear(__tcp_header, 20, 34, 2));
 }
-
-### Results
-## net.ipv4.tcp_timestamp=0
-TCP Header length
-value |-------------------------------------------------- count
-   20 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@         256
-   22 |                                                     0
-   24 |                                                     0
-
-## net.ipv4.tcp_timestamp=1
-TCP Header length
-value |-------------------------------------------------- count
-   28 |                                                     0
-   30 |                                                     0
-   32 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@         256
-   34 |                                                     0
 ```
