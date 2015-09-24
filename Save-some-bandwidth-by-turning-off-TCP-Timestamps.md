@@ -1,7 +1,7 @@
 Looking at https://tools.ietf.org/html/rfc1323 there is a nice title: 'TCP Extensions for High Performance'. It's worth to take a look at date May 1992.
 Timestamps option may appear in any data or ACK segment, adding 12 bytes to the 20-byte TCP header. We believe that the bandwidth saved by reducing unnecessary retransmissions will more than pay for the extra header bandwidth.
 
-To prove this I dig into kernel source:
+To prove this let's dig into kernel source:
 ```
 ./include/net/tcp.h:#define TCPOLEN_TSTAMP_ALIGNED    12
 ./net/ipv4/tcp_output.c:static void tcp_connect_init(struct sock *sk)
