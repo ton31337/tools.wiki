@@ -1,0 +1,54 @@
+Looking at https://tools.ietf.org/html/rfc1323 there is a nice title: 'TCP Extensions for High Performance'. It's worth to take a look at date May 1992.
+Timestamps option may appear in any data or ACK segment, adding 12 bytes to the 20-byte TCP header. We believe that the bandwidth saved by reducing unnecessary retransmissions will more than pay for the extra header bandwidth.
+
+To prove this I dig into kernel source:
+```
+./include/net/tcp.h:#define TCPOLEN_TSTAMP_ALIGNED    12
+./net/ipv4/tcp_output.c:static void tcp_connect_init(struct sock *sk)
+  ...
+  tp->tcp_header_len = sizeof(struct tcphdr) +
+    (sysctl_tcp_timestamps ? TCPOLEN_TSTAMP_ALIGNED : 0);
+```
+
+A little bit visualizations:
+```
+%{
+#include <linux/tcp.h>
+%}
+
+global __tcp_header;
+
+function get_tcp_header_len:long(sk:long)
+%{
+        struct tcp_sock *tp = tcp_sk((struct sock *)STAP_ARG_sk);
+        THIS->__retvalue = tp->tcp_header_len;
+%}
+
+probe kernel.function("tcp_connect_init").return
+{
+        __tcp_header <<< get_tcp_header_len($sk);
+}
+
+probe timer.s(1)
+{
+        ansi_clear_screen();
+        println("TCP Header length");
+        print(@hist_linear(__tcp_header, 20, 34, 2));
+}
+
+### Results
+## net.ipv4.tcp_timestamp=0
+TCP Header length
+value |-------------------------------------------------- count
+   20 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@         256
+   22 |                                                     0
+   24 |                                                     0
+
+## net.ipv4.tcp_timestamp=1
+TCP Header length
+value |-------------------------------------------------- count
+   28 |                                                     0
+   30 |                                                     0
+   32 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@         256
+   34 |                                                     0
+```
