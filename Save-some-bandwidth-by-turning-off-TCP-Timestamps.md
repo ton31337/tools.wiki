@@ -91,3 +91,4 @@ net.ipv4.tcp_timestamps=0
 ```
 
 ## Result
+[](!http://donatas.net/10GE_timestamp_perf.png)
