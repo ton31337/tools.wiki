@@ -31,7 +31,7 @@ value |-------------------------------------------------- count
    34 |                                                     0
 ```
 
-## Code to extract `tcp_header_len`:
+## Code to extract tcp_header_len:
 ```
 %{
 #include <linux/tcp.h>
@@ -89,3 +89,5 @@ net.ipv4.tcp_timestamps=0
 9.46
 9.47
 ```
+
+## Result
