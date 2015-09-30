@@ -57,3 +57,30 @@ probe timer.s(1)
         print(@hist_linear(__tcp_header, 20, 34, 2));
 }
 ```
+
+Some real benchmarks:
+```
+~$ for x in $(seq 1 10); do qperf --use_bits_per_sec --time 2 192.168.1.1 tcp_bw | tail -n1 | awk '{print $3}' ; done
+9.39
+9.4
+9.4
+9.4
+9.39
+9.4
+9.39
+9.39
+9.38
+9.39
+
+~$ for x in $(seq 1 10); do qperf --use_bits_per_sec --time 2 192.168.1.1 tcp_bw | tail -n1 | awk '{print $3}' ; done
+9.46
+9.46
+9.45
+9.47
+9.49
+9.47
+9.46
+9.48
+9.46
+9.47
+```
