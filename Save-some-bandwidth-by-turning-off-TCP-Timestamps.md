@@ -13,7 +13,7 @@ To prove this let's dig into kernel source:
     (sysctl_tcp_timestamps ? TCPOLEN_TSTAMP_ALIGNED : 0);
 ```
 
-A little bit visualizations:
+## A little bit visualizations:
 ```
 net.ipv4.tcp_timestamp=0
 TCP Header length
@@ -31,7 +31,7 @@ value |-------------------------------------------------- count
    34 |                                                     0
 ```
 
-Code to extract `tcp_header_len`:
+## Code to extract `tcp_header_len`:
 ```
 %{
 #include <linux/tcp.h>
@@ -58,7 +58,7 @@ probe timer.s(1)
 }
 ```
 
-Some real benchmarks:
+## Some real benchmarks:
 
 net.ipv4.tcp_timestamps=1
 ```
