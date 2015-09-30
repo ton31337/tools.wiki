@@ -59,6 +59,8 @@ probe timer.s(1)
 ```
 
 Some real benchmarks:
+
+net.ipv4.tcp_timestamps=1
 ```
 ~$ for x in $(seq 1 10); do qperf --use_bits_per_sec --time 2 192.168.1.1 tcp_bw | tail -n1 | awk '{print $3}' ; done
 9.39
@@ -71,7 +73,10 @@ Some real benchmarks:
 9.39
 9.38
 9.39
+```
 
+net.ipv4.tcp_timestamps=0
+```
 ~$ for x in $(seq 1 10); do qperf --use_bits_per_sec --time 2 192.168.1.1 tcp_bw | tail -n1 | awk '{print $3}' ; done
 9.46
 9.46
