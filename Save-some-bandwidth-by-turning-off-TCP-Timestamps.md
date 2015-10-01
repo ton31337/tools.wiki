@@ -21,7 +21,10 @@ value |-------------------------------------------------- count
    20 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@         256
    22 |                                                     0
    24 |                                                     0
+```
+This shows that TCP header length is 20-bytes for 256 samples. 
 
+```
 net.ipv4.tcp_timestamp=1
 TCP Header length
 value |-------------------------------------------------- count
@@ -30,6 +33,7 @@ value |-------------------------------------------------- count
    32 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@         256
    34 |                                                     0
 ```
+After turning on timestamps graph shows that TCP header is already 32-bytes length.
 
 ## Code to extract tcp_header_len:
 ```
