@@ -35,7 +35,7 @@ value |-------------------------------------------------- count
 ```
 After turning on timestamps graph shows that TCP header is already 32-bytes length.
 
-## Code to extract tcp_header_len:
+This code was used to make these graphs using [Systemtap](https://sourceware.org/systemtap/):
 ```
 %{
 #include <linux/tcp.h>
@@ -62,9 +62,9 @@ probe timer.s(1)
 }
 ```
 
-## Some real benchmarks:
+## Some real case benchmarks:
 
-net.ipv4.tcp_timestamps=1
+This benchmark was used to measure TCP bandwidth with TCP timestamps.
 ```
 ~$ for x in $(seq 1 10); do qperf --use_bits_per_sec --time 2 192.168.1.1 tcp_bw | tail -n1 | awk '{print $3}' ; done
 9.39
@@ -79,7 +79,7 @@ net.ipv4.tcp_timestamps=1
 9.39
 ```
 
-net.ipv4.tcp_timestamps=0
+And this one - after turning them off.
 ```
 ~$ for x in $(seq 1 10); do qperf --use_bits_per_sec --time 2 192.168.1.1 tcp_bw | tail -n1 | awk '{print $3}' ; done
 9.46
@@ -94,5 +94,6 @@ net.ipv4.tcp_timestamps=0
 9.47
 ```
 
-## Result
+## Summary
+Results show that it's reasonable to turn off timestamps on 10GE interfaces, but keep in mind that it should be performed only in low latency networks.
 ![](http://donatas.net/10GE_timestamp_perf.png)
