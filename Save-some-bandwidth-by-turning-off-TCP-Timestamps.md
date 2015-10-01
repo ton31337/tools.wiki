@@ -79,7 +79,7 @@ This benchmark was used to measure TCP bandwidth with TCP timestamps.
 9.39
 ```
 
-And this one - after turning them off.
+And this one - after turning them off. You would see increased bandwidth by ~1%. 
 ```
 ~$ for x in $(seq 1 10); do qperf --use_bits_per_sec --time 2 192.168.1.1 tcp_bw | tail -n1 | awk '{print $3}' ; done
 9.46
