@@ -64,7 +64,9 @@ probe timer.s(1)
 
 ## Some real case benchmarks:
 
-This benchmark was used to measure TCP bandwidth with TCP timestamps.
+I used two tools to measure performance differences using [Flent](https://flent.org/) and [qperf](http://linux.die.net/man/1/qperf)
+
+The first run was using qperf. This benchmark was used to measure TCP bandwidth with TCP timestamps.
 ```
 ~$ for x in $(seq 1 10); do qperf --use_bits_per_sec --time 2 192.168.1.1 tcp_bw | tail -n1 | awk '{print $3}' ; done
 9.39
@@ -79,7 +81,7 @@ This benchmark was used to measure TCP bandwidth with TCP timestamps.
 9.39
 ```
 
-And this one - after turning them off. You would see increased bandwidth by ~1%. 
+This - after turning them off. You would see increased bandwidth by ~1%. 
 ```
 ~$ for x in $(seq 1 10); do qperf --use_bits_per_sec --time 2 192.168.1.1 tcp_bw | tail -n1 | awk '{print $3}' ; done
 9.46
@@ -94,6 +96,15 @@ And this one - after turning them off. You would see increased bandwidth by ~1%.
 9.47
 ```
 
+The second tool Flent is much more informative and gives more details including built-in graphing option. I won't cover in this post any configuration about Flent, because it's well documented [here](https://flent.org/intro.html#quick-start). 
+
 ## Summary
 Results show that it's reasonable to turn off timestamps on 10GE interfaces, but keep in mind that it should be performed only in low latency networks.
-![](http://donatas.net/10GE_timestamp_perf.png)
+
+Here are the graphs for TCP download with appropriate timestamp switch:
+![](http://donatas.net/tcp_download_tstamp_1.png)
+![](http://donatas.net/tcp_download_tstamp_0.png)
+
+These below are for TCP upload:
+![](http://donatas.net/tcp_upload_tstamp_1.png)
+![](http://donatas.net/tcp_upload_tstamp_0.png)
