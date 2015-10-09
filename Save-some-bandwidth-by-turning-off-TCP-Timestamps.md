@@ -64,7 +64,7 @@ probe timer.s(1)
 
 ## Some real case benchmarks:
 
-I used two tools to measure performance differences using [Flent](https://flent.org/) and [qperf](http://linux.die.net/man/1/qperf)
+I used two tools to measure performance differences using [Flent](https://flent.org/) and [qperf](http://linux.die.net/man/1/qperf).
 
 The first run was using qperf. This benchmark was used to measure TCP bandwidth with TCP timestamps.
 ```
