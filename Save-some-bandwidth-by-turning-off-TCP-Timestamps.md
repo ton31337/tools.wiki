@@ -101,10 +101,10 @@ The second tool Flent is much more informative and gives more details including 
 ## Summary
 Results show that it's reasonable to turn off timestamps on 10GE interfaces, but keep in mind that it should be performed only in low latency networks.
 
-Here are the graphs for TCP download with appropriate timestamp switch:
+Here are the graphs (Green - download, Red - ping)for TCP download with appropriate timestamp switch:
 ![](http://donatas.net/tcp_download_tstamp_1.png)
 ![](http://donatas.net/tcp_download_tstamp_0.png)
 
-These below are for TCP upload:
+These below are for TCP (Green - upload) upload:
 ![](http://donatas.net/tcp_upload_tstamp_1.png)
 ![](http://donatas.net/tcp_upload_tstamp_0.png)
