@@ -2,7 +2,7 @@ In 2015 we launched [Awex](http://blog.donatas.net/blog/2016/07/18/awex/), the f
 
 We started the new data center in Netherlands which will bring new opportunities for clients sourcing from Europe. This DC is fully L3-only. This means no fucking stretched VLANs between racks, rooms and so on. On that occasion, I want to say that we switched Singapore's data center over L3 as well. It's just the right architecture in place. Yeah, I worked in three ISPs over my career and already found that most interesting networking stuff lies in data centers architectures.
 
-We use [Cumulus](https://cumulusnetworks.com/) Linux and switched to 40G between leaf and spines. Everything is automated with Ansible. We connect every server to a 10G network using fiber, somewhere copper. The project without issues cannot be successful in the first phase:
+We use [Cumulus](https://cumulusnetworks.com/) Linux and switched to 40G between leaf and spines. Everything is automated with Ansible. We connect every commodity server to a 10G network using fiber, somewhere copper. The project without issues cannot be successful in the first phase:
 * We dealt with some of the hardware issues bootstrapping new data center;
 * 40G adapters were not recognized properly - one end expects copper, while other - fiber;
 * 10G over QSFP+ using breakout cable;
@@ -81,15 +81,15 @@ I did not find any documentation about `portwd` daemon at all, thus decided to t
 ```
 The default interface is `40G-CR4` (cannot decode interface information from ASIC), hence we have it. We ordered another kind of transceivers recommended by Cumulus - and it works! CR4 becomes SR4.
 
-Another one interesting problem faced with QSFP+ was using an adapter to connect both ends with 10G. This was needed because our DC provider didn't have 40G ports to connect to. We use EdgeCore 6712-32X-O-AC-F in our spines layer which doesn't have 10G ports, hence we moved to 10G over QSFP+ adapter.
+Another one interesting problem faced with QSFP+ was using an adapter to connect both ends with 10G. This was needed because our DC provider didn't have 40G ports to connect to. We use EdgeCore 6712-32X-O-AC-F in our spines layer which doesn't have 10G ports, hence we moved to 10G over QSFP+ adapter (breakout cable).
 
 #### 2 --> 3
 
-Most interesting part was migrating existing L2 network with almost full three racks in Singapore to L3. I picked using private AS per rack numbering from 65031, 65032, ... This schema allows keeping eBGP rules regardless if it's an upstream neighbor or just a ToR switch.
+Most interesting part was migrating existing L2 network with almost full three racks in Singapore to L3. I picked using private AS per rack numbering from 65031, 65032, ... This architecture allows keeping eBGP rules regardless if it's an upstream neighbor or just a ToR switch.
 
-Existing infrastructure was built using separate sessions for IPv4 and IPv6 thus this option allowed us to migrate smoothly without any downtime by testing one protocol before switching to another. Before that, we had single exit node where we announced our prefixes. After setting up another one (for migration only) we needed to make sure traffic flow as expected to avoid asymmetric traffic using next-hop manipulation, AS prepends and so on.
+Existing infrastructure was built using separate sessions for IPv4 and IPv6 thus this option allowed us to migrate smoothly without any downtime by testing one protocol before switching to another. Before that, we had single exit upstream where we announced our prefixes. After setting up another one (for migration only) we needed to make sure traffic flows as expected to avoid asymmetric traffic using next-hop manipulation, AS prepends and so on.
 
-Our most important Ansible's YAML block looks like below:
+This is an example of Ansible's YAML hash to configure peers:
 ```
 upstreams:
   nme:
@@ -103,7 +103,8 @@ upstreams:
         as_prepend: 47583 47583
         ip: 10.13.128.45
         announce:
-          - 156.67.220.0/24
+          - 156.67.208.0/20
+          - 31.220.110.0/24
       nme6:
         as: 38001
         local_as: 47583
@@ -141,7 +142,7 @@ upstreams:
 ```
 This snippet is taken from one of the Singapore's spine switches. You should notice that we use IPv6-only BGP sessions between internal peers for both protocols and different AS numbers for different racks.
 
-For new deployments, we started using the newest version of Cumulus which replaced Quagga with [FRRouting](https://frrouting.org/) daemon for routing protocols. In general, FRRouting is just a community fork of Quagga. Hence the configuration wasn't so much different, basically, only paths had to be changed for configuration files. Before provisioning new version in production we test it in the [kitchen](https://github.com/test-kitchen/kitchen-vagrant) with the same playbooks and [Cumulus-VX](https://cumulusnetworks.com/products/cumulus-vx/).
+For new deployments, we started using the newest version of Cumulus which replaced Quagga with [FRRouting](https://frrouting.org/) daemon for routing protocols. In general, FRRouting is just a community fork of Quagga. Hence the configuration wasn't so much different, basically, only paths had to be changed for configuration files. Before provisioning new version in production we test it in the [kitchen](https://github.com/test-kitchen/kitchen-vagrant) with the same playbooks and [Cumulus-VX](https://cumulusnetworks.com/products/cumulus-vx/). If you push stuff that's untested you are just blocking your fire escape.
 
 #### Final cuts
 
