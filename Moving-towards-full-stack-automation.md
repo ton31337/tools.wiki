@@ -1,4 +1,32 @@
-In 2015 we launched [Awex](http://blog.donatas.net/blog/2016/07/18/awex/), the first ipv6-only project powered by [Hostinger](https://www.hostinger.com/). This year we are delivering more and more L3 networks over all of our data centers (DC).
+In 2015 we launched [Awex](http://blog.donatas.net/blog/2016/07/18/awex/), the first ipv6-only project powered by [Hostinger](https://www.hostinger.com/). It's fully automated starting from application deployments to network gear. Since that moment automating](https://www.hostinger.com/blog/engineering/the-cost-of-infrastructure-automation/) almost everything what's possible to avoid manual work.
+
+As we wrote in previous posts we use Chef and [Ansible](https://www.hostinger.com/blog/engineering/ansible-hostinger) for most of the tasks. 
+
+The last few months we are shipping an unusual amount of new servers due to huge demand for [premium shared hosting](https://www.hostinger.com/). 
+
+Before that we had this process done manually which means creating hardware RAIDs, setting IP addresses, installing OS, etc. Fortunatelly we decided to stop here and put this process to be fully automated as well. We employed [PXE](https://en.wikipedia.org/wiki/Preboot_Execution_Environment) for this kind of job. 
+
+#### Why PXE?
+
+* It allows us to fully converge our infrastructure with minimal costs;
+
+* We use [phpIPAM](https://phpipam.net/) to store our inventory information like [Chef](https://www.chef.io/) run lists, environments, IP addresses, MAC addresses, etc. Hence we ended up with a simple solution: single PXE virtual machine per data center serving [kickstart](https://en.wikipedia.org/wiki/Kickstart_(Linux)) configuration files from phpIPAM. 
+
+The process itself is trivial:
+
+* Put all the necessary information about the new server into phpIPAM (IP/MAC addresses/hostname/etc.);
+* Generate kickstart config (which is also stored in phpIPAM along with the server as additional metadata field);
+* Install OS (custom microservice (written with Ruby/Sinatra) downloads kickstart configuration from phpIPAM dynamically for given MAC address);
+* After OS is installed, we run full Ansible playbook to converge all roles;
+* Later we do not run full converges because it takes much time to complete. 
+
+We use [incremental](http://blog.donatas.net/blog/2017/03/16/ansible-dynamic-playbook/) converges where we just involved versioning control for roles to speed up the process 10x.
+
+We also considered using [FAI](http://fai-project.org/), [Foreman](https://theforeman.org/) but those tools looked too much overengineered for our simple needs.
+
+#### Why network?
+
+This year we are delivering more and more L3 networks over all of our data centers (DC).
 
 We started the new data center in Netherlands which will bring new opportunities for clients sourcing from Europe. This DC is fully L3-only. This means no fucking stretched VLANs between racks, rooms and so on. On that occasion, I want to say that we switched Singapore's data center over L3 as well. It's just the right architecture in place. Yeah, I worked in three ISPs over my career and already found that most interesting networking stuff lies in data centers architectures.
 
@@ -9,7 +37,7 @@ We use [Cumulus](https://cumulusnetworks.com/) Linux and switched to 40G between
 * Quagga --> FRRouting;
 * Migration from L2 to L3 without any downtime.
 
-#### 40G is something new
+##### 40G is something new
 
 ```
 root@nl-srv-spine1:~# cat /cumulus/switchd/config/interface/swp1/interface_mode
@@ -83,7 +111,7 @@ The default interface is `40G-CR4` (cannot decode interface information from ASI
 
 Another one interesting problem faced with QSFP+ was using an adapter to connect both ends with 10G. This was needed because our DC provider didn't have 40G ports to connect to. We use EdgeCore 6712-32X-O-AC-F in our spines layer which doesn't have 10G ports, hence we moved to 10G over QSFP+ adapter (breakout cable).
 
-#### 2 --> 3
+##### 2 --> 3
 
 Most interesting part was migrating existing L2 network with almost full three racks in Singapore to L3. I picked using private AS per rack numbering from 65031, 65032, ... This architecture allows keeping eBGP rules regardless if it's an upstream neighbor or just a ToR switch.
 
@@ -146,4 +174,8 @@ For new deployments, we started using the newest version of Cumulus which replac
 
 #### Final cuts
 
-Cumulus Linux still remains the best OS for networking. Do NOT design network topology according to application needs. Today applications are smart enough to be network agnostic and adaptive to any infrastructure. If you care about your infrastructure do not turn it into *un*frastructure.
+* Just like a power company shouldn’t change its voltage every year, we believe that our clients should be able to trust our service to be stable;
+* Cumulus Linux still remains the best OS for networking;
+* Do NOT design network topology according to application needs. Today applications are smart enough to be network agnostic and adaptive to any infrastructure. If you care about your infrastructure do not turn it into *un*frastructure.
+
+Hence we are trying to do less manual work while spending our time on improving the quality of the service.
