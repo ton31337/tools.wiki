@@ -1,10 +1,10 @@
-In 2015 we launched [Awex](http://blog.donatas.net/blog/2016/07/18/awex/), the first ipv6-only project powered by [Hostinger](https://www.hostinger.com/). It's fully automated starting from application deployments to network gear. Since that moment automating](https://www.hostinger.com/blog/engineering/the-cost-of-infrastructure-automation/) almost everything what's possible to avoid manual work.
+In 2015 we launched [Awex](http://blog.donatas.net/blog/2016/07/18/awex/), the first ipv6-only project powered by [Hostinger](https://www.hostinger.com/). It's fully automated starting from application deployments to network gear. Since that moment we have been [automating](https://www.hostinger.com/blog/engineering/the-cost-of-infrastructure-automation/) almost everything what's possible to avoid manual work, and increase efficiency.
 
 As we wrote in previous posts we use Chef and [Ansible](https://www.hostinger.com/blog/engineering/ansible-hostinger) for most of the tasks. 
 
-The last few months we are shipping an unusual amount of new servers due to huge demand for [premium shared hosting](https://www.hostinger.com/). 
+Due to huge demand for [premium shared hosting](https://www.hostinger.com/) we have been shipping an increased amount of new servers in the last few months. 
 
-Before that we had this process done manually which means creating hardware RAIDs, setting IP addresses, installing OS, etc. Fortunatelly we decided to stop here and put this process to be fully automated as well. We employed [PXE](https://en.wikipedia.org/wiki/Preboot_Execution_Environment) for this kind of job. 
+Before having it automated, we had to manually setup servers. This means creating hardware RAIDs, setting IP addresses, installing OS, etc. Fortunately we decided to stop here, and create a streamline process. We employed [PXE](https://en.wikipedia.org/wiki/Preboot_Execution_Environment) for this kind of job. 
 
 #### Why PXE?
 
@@ -22,11 +22,11 @@ The process itself is trivial:
 
 We use [incremental](http://blog.donatas.net/blog/2017/03/16/ansible-dynamic-playbook/) converges where we just involved versioning control for roles to speed up the process 10x.
 
-We also considered using [FAI](http://fai-project.org/), [Foreman](https://theforeman.org/) but those tools looked too much overengineered for our simple needs.
+We also considered using [FAI](http://fai-project.org/), [Foreman](https://theforeman.org/) but this tool looked over engineered for our simple needs.
 
 #### Why network?
 
-This year we are delivering more and more L3 networks over all of our data centers (DC).
+This year we are delivering more and more L3 networks across all of our data centers (DC).
 
 We started the new data center in Netherlands which will bring new opportunities for clients sourcing from Europe. This DC is fully L3-only. This means no fucking stretched VLANs between racks, rooms and so on. On that occasion, I want to say that we switched Singapore's data center over L3 as well. It's just the right architecture in place. Yeah, I worked in three ISPs over my career and already found that most interesting networking stuff lies in data centers architectures.
 
