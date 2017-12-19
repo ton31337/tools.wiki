@@ -24,6 +24,8 @@ The second idea came to use consistent hashing with client’s subnet. For IPv4 
 So, we launched few more boxes with few additional IPv4/IPv6 addresses as with the first box and got another problem: how should DNS server answer to the client while using different IP pools for different nodes? How to distinguish them? Rescue to the problem is groups. We created separate groups with separate IP address pools and we do group consistent hashing to return random IP address from the appropriate group, which is selected by aforementioned client's subnet.
 ![FTP-Group-Consistent-Hashing](http://donatas.net/group_consistent_hashing.png)
 
+This even simplified our infrastucture upgrades. We just remove the group from DNS responses or re-route those IP pools over another available FTP node.
+
 #### Conclusion
 
 It's almost impossible to replace FTP protocol with something else in shared hosting environments, because people used, use and will use what they know and like most. Thus it's crucial to adapt to the community and provide the best service around the globe.
