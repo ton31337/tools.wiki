@@ -6,7 +6,7 @@ At the start, we used separate standalone servers for different clients.
 
 ![FTP-standalone](http://donatas.net/standalone_ftp.png)
 
-Later this year we prepared a separate box with FTP reverse proxy (ProFTPD) to proxy all FTP requests to those separate server (PureFTPD). Why PureFTPD? Because it supports scanning files on upload, custom authentication handler which can be implemented easily in any programming language. Hence, [Skirmantas](https://www.linkedin.com/in/skirmantasj/) wrote a custom authentication handler which caches responses in [Redis](https://redis.io/) to speed up authentication process and increase high availability.
+Later this year we prepared a separate box with FTP reverse proxy (ProFTPD) to proxy all FTP requests to those separate server (PureFTPD). Why PureFTPD? Because it supports scanning files on upload, custom authentication handler which can be implemented easily in any programming language. The separate authentication process is running as an [ambassador](https://docs.microsoft.com/en-us/azure/architecture/patterns/ambassador) to offload authentication from PureFTPD. Hence, [Skirmantas](https://www.linkedin.com/in/skirmantasj/) wrote a custom authentication handler which caches responses in [Redis](https://redis.io/) to speed up authentication process and increase high availability.
 
 ![FTP-Prody](http://donatas.net/ftp_proxy.png)
 
