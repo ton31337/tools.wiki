@@ -1,16 +1,16 @@
 What is FTP? Is it still alive?!
 
-Unfortunately, yes. In general FTP protocol isn’t so cool and scalable as HTTP/HTTPS and I think it will die soon. Linux Kernel already [killed](https://www.kernel.org/shutting-down-ftp-services.html) it. We still provide FTP access for our clients and one huge and heavy example is [files.000webhost.com](https://files.000webhost.com/).
+Unfortunately, yes. In general FTP protocol isn’t so cool and scalable as HTTP(S) and I think it will die soon. Linux Kernel already [killed](https://www.kernel.org/shutting-down-ftp-services.html) it. We still provide FTP access for our clients and one huge and heavy example is [files.000webhost.com](https://files.000webhost.com/).
 
 At the start, we used separate standalone servers for different clients.
 
 ![FTP-standalone](http://donatas.net/standalone_ftp.png)
 
-Later this year we prepared a separate box with FTP reverse proxy (ProFTPD) to proxy all FTP requests to those separate server (PureFTPD). Why PureFTPD? Because it supports scanning files on upload, custom authentication handler which can be implemented easily in any programming language. The separate authentication process is running as an [ambassador](https://docs.microsoft.com/en-us/azure/architecture/patterns/ambassador) to offload authentication from PureFTPD. Hence, [Skirmantas](https://www.linkedin.com/in/skirmantasj/) wrote a custom authentication handler which caches responses in [Redis](https://redis.io/) to speed up authentication process and increase high availability.
+In the middle of 2017, we prepared a separate box with FTP reverse proxy (ProFTPD) to proxy all FTP requests to those standalone servers (PureFTPD). Why PureFTPD? Because it supports scanning files on upload, custom authentication handler which can be implemented easily in any programming language. The separate authentication process is running as an [ambassador](https://docs.microsoft.com/en-us/azure/architecture/patterns/ambassador) to offload authentication from PureFTPD. Hence, [Skirmantas](https://www.linkedin.com/in/skirmantasj/) wrote a custom authentication handler which caches responses in [Redis](https://redis.io/) to speed up authentication process and increase high availability.
 
 ![FTP-Prody](http://donatas.net/ftp_proxy.png)
 
-In our case, the reverse proxy is a single box which has few IPv4 and IPv6 addresses. DNS layer load balances those IP addresses for the client to avoid hitting null routed IP address. Load balance is not using round-robin, we rely on [SRANDMEMBER](https://redis.io/commands/srandmember) Redis function.
+In our case, the reverse proxy is a single box which has few IPv4 and IPv6 addresses. DNS layer load balances those IP addresses for the client to avoid hitting null routed IP address. Load balance isn't done using round-robin, we rely on [SRANDMEMBER](https://redis.io/commands/srandmember) Redis function. We use it already for our IP address randomization, thus it was very easy to adopt this approach for this case.
 
 Like anything designed on a few table napkins, just before Black Friday, we started hitting the reverse proxy limits. First, we reached ProFTPD limits: segfaults, max connections, resource limits. Raised - helped a bit, but not so long. We reduced timeouts to [OpenLDAP](https://www.openldap.org/) and Redis instances to avoid staling requests and to avoid saturation of the whole service. So, I decided to look and scale our FTP infrastructure a bit smarter.
 
