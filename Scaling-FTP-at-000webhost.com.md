@@ -12,8 +12,7 @@ In the middle of 2017, we prepared a separate box with FTP reverse proxy (ProFTP
 
 In our case, the reverse proxy is a single box which has few IPv4 and IPv6 addresses. DNS layer load balances those IP addresses for the client to avoid hitting null routed IP address. Load balance isn't done using round-robin, we rely on [SRANDMEMBER](https://redis.io/commands/srandmember) Redis function. We use it already for our IP address randomization, thus it was very easy to adopt this approach for this case.
 
-Like anything designed on a few table napkins, just before Black Friday, we started hitting the reverse proxy limits. First, we reached ProFTPD limits: segfaults, max connections, resource limits. Raised - helped a bit, but not so long. We reduced timeouts to [OpenLDAP](https://www.openldap.org/) and Redis instances to avoid staling requests and to avoid saturation of the whole service. So, I decided to look and scale our FTP infrastructure a bit smarter.
-
+Like anything designed on a few table napkins, just before Black Friday, we started hitting the reverse proxy limits: segfaults, max connections, resource limits, timeouts. Raised - helped a bit, but not so long. We reduced timeouts to [OpenLDAP](https://www.openldap.org/) and Redis instances to avoid staling requests and to avoid saturation of the whole service, tried using different branches for ProFTPD, experimented with other limits and timeout options. So, I concluded that it's enough to spend time on fixing the problems around and to look and scale our FTP infrastructure a bit smarter.
 What if we just add more than one proxy in front to absorb clients traffic? With HTTP(S) or other stateless protocols, it's trivial, you can load balance requests using DNS round-robin or the more sophisticated method using anycast.
 
 ![FTP-Multi-Proxy](http://donatas.net/ftp_multi_proxy.png)
