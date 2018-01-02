@@ -23,7 +23,7 @@ The first idea was just to use [consistent hashing](https://en.wikipedia.org/wik
 
 The second idea came to use consistent hashing with client’s subnet. For IPv4 use first 24-bits and for IPv6 first 48-bits. This allows us to keep consistent DNS answers to the same client. More information about implementation see [here](http://blog.donatas.net/blog/2017/12/13/ftp-at-scale/).
 
-So, we launched few more boxes with few additional IPv4/IPv6 addresses as with the first box and got another problem: how should DNS server answer to the client while using different IP pools for different nodes? How to distinguish them? Rescue to the problem is groups. We created separate groups with separate IP address pools and we do group consistent hashing to return random IP address from the appropriate group, which is selected by aforementioned client's subnet.
+So, we launched few more boxes with few additional IPv4/IPv6 addresses as with the first box and got another problem. How should DNS servers answer to the client while using different IP addresses for the same node? How to distinguish them? Rescue to the problem is groups. We created separate groups with separate IP address pools and we do group consistent hashing to return random IP address from the appropriate group, which is selected by aforementioned client's subnet. We do consistent hashing by client's subnet to select the group and return IP addresses from the selected group.
 
 ![FTP-Group-Consistent-Hashing](http://donatas.net/group_consistent_hashing.png)
 
