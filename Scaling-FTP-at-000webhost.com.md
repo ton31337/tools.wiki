@@ -29,7 +29,7 @@ So, we launched few more boxes with few additional IPv4/IPv6 addresses as with t
 
 Some more advantages to our infrastructure:
 * Simplified upgrades - we just remove the group from DNS or re-route those IP pools over another available FTP node;
-* Solved single outgoing IP address from reverse proxy problem. Backends have limits like `MaxClientsPerIP`;
+* Solved single outgoing IP address from the reverse proxy problem. Backends have limits like `MaxClientsPerIP`;
 * Horizontal scaling, which means we no longer need to buy monster nodes (vertical scaling). We can spin up more nodes on demand.
 
 #### Conclusion
