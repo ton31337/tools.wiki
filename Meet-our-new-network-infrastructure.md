@@ -27,7 +27,11 @@ router bgp <leaf-private-as>
 
 `leaf-private-as` is unique AS number per rack to identify routes and force using eBGP connections avoiding additional route reflectors in the middle. `remote-as` we use the same for all servers in all datacenters and `local-as` keep the same as well to have ONE configuration that matters. From the server point of view, it's enough to define prefixes to announce and that's it, everything else is done automatically.
 
-We expand anycast usage as much as possible for new services. At first, we launched 000webhost.com reverse proxies with anycast network, later launched DNS services, API services, even Redis slaves are using anycast address to _discover_ master node. We are planning to use anycast even for MySQL setups. Last week we migrated files.hostinger.com to anycast network as well.
+We expand anycast usage as much as possible for new services. At first, we launched 000webhost.com reverse proxies with anycast network, later launched DNS services, API services, even Redis slaves are using anycast address to _discover_ master node. We are planning to use anycast even for MySQL setups. 
+
+Last week we migrated our [file manager](files.hostinger.com) to anycast network as well. We deployed two instances per datacentre and had a problem where should we store sessions for every location. Centralised memcached/Redis would be to slow for intercontinental connections. Spin up decentralized and dedicated sessions store per datacentre? How about keeping single and unified `/etc/php.ini` for every deployment? Not a problem, anycast to the rescue again. And we have a single role per deployment.
+
+![](http://donatas.net/redis-anycast.png)
 
 This is the DNS traffic switch to anycast for any1.hostinger.com and any2.hostinger.com.
 ![](http://donatas.net/dns-anycast.png)
