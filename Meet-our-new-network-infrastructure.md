@@ -27,7 +27,7 @@ router bgp <leaf-private-as>
 
 `leaf-private-as` is unique AS number per rack to identify routes and force using eBGP connections avoiding additional route reflectors in the middle. `remote-as` we use the same for all servers in all datacenters and `local-as` keep the same as well to have ONE configuration that matters. From the server point of view, it's enough to define prefixes to announce and that's it, everything else is done automatically.
 
-We expand anycast usage as much as possible for new services. At first, we launched 000webhost.com reverse proxies with anycast network, later launched DNS services, API services, even Redis slaves are using anycast address to _discover_ master node. We are planning to use anycast even for MySQL setup.
+We expand anycast usage as much as possible for new services. At first, we launched 000webhost.com reverse proxies with anycast network, later launched DNS services, API services, even Redis slaves are using anycast address to _discover_ master node. We are planning to use anycast even for MySQL setups. Last week we migrated files.hostinger.com to anycast network as well.
 
 To add more glue we use IPv6 everywhere internally(!) and almost everywhere externally. We even switched API calls and other critical parts through IPv6 instead of IPv4. Our new _private_ network (10.0/16) just became the IPv6 network. Operating both protocols literally means having high availability because if IPv4 is down, it's likely possible that traffic will flow through the IPv6 path and vice versa. Even different upstream along the path could be picked for the destination.
 
