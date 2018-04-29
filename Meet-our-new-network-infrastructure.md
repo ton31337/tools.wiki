@@ -29,7 +29,7 @@ router bgp <leaf-private-as>
 
 We expand anycast usage as much as possible for new services. At first, we launched 000webhost.com reverse proxies with anycast network, later launched DNS services, API services, even Redis slaves are using anycast address to _discover_ master node. We are planning to use anycast even for MySQL setups. Last week we migrated files.hostinger.com to anycast network as well.
 
-This is the DNS traffic for any1.hostinger.com and any2.hostinger.com.
+This is the DNS traffic switch to anycast for any1.hostinger.com and any2.hostinger.com.
 ![](http://donatas.net/dns-anycast.png)
 
 To add more glue we use IPv6 everywhere internally(!) and almost everywhere externally. We even switched API calls and other critical parts through IPv6 instead of IPv4. Our new _private_ network (10.0/16) just became the IPv6 network. Operating both protocols literally means having high availability because if IPv4 is down, it's likely possible that traffic will flow through the IPv6 path and vice versa. Even different upstream along the path could be picked for the destination.
