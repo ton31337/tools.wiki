@@ -43,4 +43,4 @@ We improved our network infrastructure in the last few months a lot and clients 
 What performance gain is this change for?
 We are moving to fully redundant network to make sure as less interrupts as possible while upgrading or unpredictable failures.
 
-Anycast which we deployed in two new locations will speedup DNS responses for the clients. 000webhost.com and Hostinger (partially) clients are now using anycast with four locations: the United Kingdom, the United States, Netherlands, and Singapore.
+Anycast which we deployed in two new locations will speedup DNS responses for the clients. 000webhost.com and Hostinger (partially) clients are now using anycast with three locations: the United States, Netherlands, and Singapore.
