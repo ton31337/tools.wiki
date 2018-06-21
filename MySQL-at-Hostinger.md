@@ -5,4 +5,5 @@ We do not have elephant-sized databases for internal services like API, billing,
 
 
 
-
+* One of our best friends is BGP and BGP protocol is aged enough to buy its own beer, hence we use it a lot.
+* 
