@@ -4,10 +4,6 @@ We do not have elephant-sized databases for internal services like API, billing,
 
 Our current setup for storing all the data about the clients, servers and so forth is using Percona XtraDB Cluster formed of three nodes without any geo-replication. All nodes are running in the same datacenter. We have plans to migrate this cluster to geo-replicated cluster across three locations: the Singapore, the United States and the Netherlands. This would allow us to warrant high availability if one of the locations is unreachable.
 
-Since Percona XtraDB Cluster uses fully synchronous replication we know that there will be higher latencies for writes, but 99% of the time it works every time is better than 40%. In addition, reads will be faster because of the local replica in every location.
+Since Percona XtraDB Cluster uses fully synchronous replication we know that there will be higher latencies for writes, but 99% of the time it works every time is better than 40%. In addition, reads will be faster because of the local replica in every location. We did some research on MySQL Group Replication, but it requires instances to be closer to each other and is more sensitive to latencies. We used PXC previously, thus we know how to deal with it and make it more highly available. 
 
-
-
-
-* One of our best friends is BGP and BGP protocol is aged enough to buy its own beer, hence we use it a lot.
-* 
+In 000webhost.com project and hAPI (Hostinger API) we use our aforementioned unique solution which elects the master node using Layer3 protocol. One of our best friends is BGP and BGP protocol is aged enough to buy its own beer, hence we use it a lot. This solution also uses BGP as the underlying protocol and helps to point to the real master node.
