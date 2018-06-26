@@ -21,10 +21,8 @@ You should be asking: but how are you sure MySQL queries go to the one and the s
 The second question comes: what conditions should be met to stop announcing VIP? This can be implemented differently depending on use case, but we release the lock if MySQL process is down using systemd's `Requires` in the unit file of ExaBGP:
 >Besides, with or without specifying After=, this unit will be stopped if one of the other units is explicitly stopped.
 
-With systemd we can create a nice dependency tree which would ensure all dependencies are met. Stopping MySQL service or even killing or rebooting the node, systemd will stop the ExaBGP process so withdrawing VIP announcement. The final result is new master selected.
+With [systemd](https://www.freedesktop.org/wiki/Software/systemd/) we can create a nice dependency tree which would ensure all dependencies are met. Stopping MySQL service or even killing or rebooting the node, systemd will stop the ExaBGP process so withdrawing VIP announcement. The final result is new master selected.
 
 We battle test those master failovers during our [Gaming days](https://www.hostinger.com/blog/new-network-infrastructure), nothing critical was noticed _yet_.
 
-#### Conclusion
-
-* 
+If you think good architecture is expensive, try bad architecture ;-)
